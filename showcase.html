@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MusicPlayer — All Screens</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #08080f;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,58,237,0.18), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 110%, rgba(59,130,246,0.12), transparent);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 32px 60px;
+      gap: 48px;
+    }
+
+    /* ── Header ── */
+    .header { text-align: center; }
+    .header h1 {
+      color: #fff;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+    }
+    .header h1 span {
+      background: linear-gradient(135deg, #a78bfa, #60a5fa, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header p {
+      color: rgba(255,255,255,0.35);
+      font-size: 13px;
+      margin-top: 6px;
+      letter-spacing: 0.2px;
+    }
+
+    /* ── Grid ── */
+    .screens-grid {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* ── Per screen ── */
+    .screen-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .screen-label {
+      color: rgba(255,255,255,0.45);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ════════════════════════════════════
+       iPhone 15 Pro mockup
+       Outer frame = titanium casing
+       ════════════════════════════════════ */
+    .iphone {
+      position: relative;
+      width: 290px;
+      /* Body height = screen + top-bar + bottom-bar */
+      height: 598px;
+      border-radius: 52px;
+
+      /* Titanium frame — multi-stop gradient for that brushed metal feel */
+      background: linear-gradient(160deg,
+        #5a5a5f 0%,
+        #3a3a3f 18%,
+        #2c2c30 35%,
+        #3e3e43 50%,
+        #2a2a2e 68%,
+        #4a4a50 85%,
+        #38383d 100%);
+
+      /* Outer shadow + subtle rim light */
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.08),
+        0 60px 120px rgba(0,0,0,0.85),
+        0 24px 48px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.18),
+        inset 0 -1px 0 rgba(0,0,0,0.5);
+    }
+
+    /* Inner bezel (glass face) */
+    .iphone-bezel {
+      position: absolute;
+      inset: 6px;
+      border-radius: 46px;
+      background: #0f0f14;
+      overflow: hidden;
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.05),
+        inset 0 2px 6px rgba(0,0,0,0.8);
+    }
+
+    /* Screen area (sits inside bezel, below Dynamic Island) */
+    .iphone-screen {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: 46px;
+      overflow: hidden;
+    }
+
+    .iphone-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Glass glare overlay */
+    .iphone-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 46px;
+      pointer-events: none;
+      background: linear-gradient(
+        155deg,
+        rgba(255,255,255,0.07) 0%,
+        rgba(255,255,255,0.025) 30%,
+        transparent 55%
+      );
+      z-index: 20;
+    }
+
+    /* ── Dynamic Island ── */
+    .dynamic-island {
+      position: absolute;
+      top: 13px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 95px;
+      height: 28px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 30;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.06),
+        0 2px 8px rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Dot inside Dynamic Island = front camera */
+    .dynamic-island::after {
+      content: '';
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #1a1a1a;
+      box-shadow: inset 0 0 0 1.5px #0a0a0a, 0 0 4px rgba(60,120,255,0.3);
+    }
+
+    /* ── Side buttons (right: power) ── */
+    .btn-power {
+      position: absolute;
+      right: -3px;
+      top: 130px;
+      width: 3.5px;
+      height: 72px;
+      background: linear-gradient(to right, #3a3a3f, #52525a, #3a3a3f);
+      border-radius: 0 3px 3px 0;
+      box-shadow: 2px 0 4px rgba(0,0,0,0.5);
+    }
+
+    /* ── Left buttons (volume up, down, mute) ── */
+    .btn-mute {
+      position: absolute;
+      left: -3px;
+      top: 100px;
+      width: 3.5px;
+      height: 32px;
+      background: linear-gradient(to left, #3a3a3f, #52525a, #3a3a3f);
+      border-radius: 3px 0 0 3px;
+      box-shadow: -2px 0 4px rgba(0,0,0,0.5);
+    }
+    .btn-vol-up {
+      position: absolute;
+      left: -3px;
+      top: 152px;
+      width: 3.5px;
+      height: 56px;
+      background: linear-gradient(to left, #3a3a3f, #52525a, #3a3a3f);
+      border-radius: 3px 0 0 3px;
+      box-shadow: -2px 0 4px rgba(0,0,0,0.5);
+    }
+    .btn-vol-down {
+      position: absolute;
+      left: -3px;
+      top: 218px;
+      width: 3.5px;
+      height: 56px;
+      background: linear-gradient(to left, #3a3a3f, #52525a, #3a3a3f);
+      border-radius: 3px 0 0 3px;
+      box-shadow: -2px 0 4px rgba(0,0,0,0.5);
+    }
+
+    /* ── Home indicator bar at bottom ── */
+    .home-indicator {
+      position: absolute;
+      bottom: 9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: rgba(255,255,255,0.28);
+      border-radius: 2px;
+      z-index: 30;
+    }
+
+    /* Footer hint */
+    .footer-hint {
+      color: rgba(255,255,255,0.18);
+      font-size: 11px;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Music<span>Player</span></h1>
+    <p>All screens — live preview</p>
+  </div>
+
+  <div class="screens-grid">
+
+    <!-- HOME -->
+    <div class="screen-wrapper">
+      <div class="screen-label">Home</div>
+      <div class="iphone">
+        <div class="btn-mute"></div>
+        <div class="btn-vol-up"></div>
+        <div class="btn-vol-down"></div>
+        <div class="btn-power"></div>
+        <div class="iphone-bezel">
+          <div class="iphone-screen">
+            <iframe src="http://localhost:8082/home" title="Home" loading="lazy"></iframe>
+          </div>
+          <div class="dynamic-island"></div>
+          <div class="home-indicator"></div>
+          <div class="iphone-glare"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPLORE -->
+    <div class="screen-wrapper">
+      <div class="screen-label">Explore</div>
+      <div class="iphone">
+        <div class="btn-mute"></div>
+        <div class="btn-vol-up"></div>
+        <div class="btn-vol-down"></div>
+        <div class="btn-power"></div>
+        <div class="iphone-bezel">
+          <div class="iphone-screen">
+            <iframe src="http://localhost:8082/explore" title="Explore" loading="lazy"></iframe>
+          </div>
+          <div class="dynamic-island"></div>
+          <div class="home-indicator"></div>
+          <div class="iphone-glare"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOW PLAYING -->
+    <div class="screen-wrapper">
+      <div class="screen-label">Now Playing</div>
+      <div class="iphone">
+        <div class="btn-mute"></div>
+        <div class="btn-vol-up"></div>
+        <div class="btn-vol-down"></div>
+        <div class="btn-power"></div>
+        <div class="iphone-bezel">
+          <div class="iphone-screen">
+            <iframe src="http://localhost:8082/player" title="Now Playing" loading="lazy"></iframe>
+          </div>
+          <div class="dynamic-island"></div>
+          <div class="home-indicator"></div>
+          <div class="iphone-glare"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIBRARY -->
+    <div class="screen-wrapper">
+      <div class="screen-label">Library</div>
+      <div class="iphone">
+        <div class="btn-mute"></div>
+        <div class="btn-vol-up"></div>
+        <div class="btn-vol-down"></div>
+        <div class="btn-power"></div>
+        <div class="iphone-bezel">
+          <div class="iphone-screen">
+            <iframe src="http://localhost:8082/library" title="Library" loading="lazy"></iframe>
+          </div>
+          <div class="dynamic-island"></div>
+          <div class="home-indicator"></div>
+          <div class="iphone-glare"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="screen-wrapper">
+      <div class="screen-label">Profile</div>
+      <div class="iphone">
+        <div class="btn-mute"></div>
+        <div class="btn-vol-up"></div>
+        <div class="btn-vol-down"></div>
+        <div class="btn-power"></div>
+        <div class="iphone-bezel">
+          <div class="iphone-screen">
+            <iframe src="http://localhost:8082/profile" title="Profile" loading="lazy"></iframe>
+          </div>
+          <div class="dynamic-island"></div>
+          <div class="home-indicator"></div>
+          <div class="iphone-glare"></div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <p class="footer-hint">Each frame is a live interactive instance &nbsp;·&nbsp; Scroll inside any screen</p>
+
+</body>
+</html>
