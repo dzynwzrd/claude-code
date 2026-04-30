@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numo — Mobile UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* ─── Tokens ─────────────────────────────────────── */
+:root {
+  /* Surfaces — 6 distinct levels */
+  --bg:    #060908;
+  --s0:    #0A0D0A;   /* phone bg */
+  --s1:    #101510;   /* card */
+  --s2:    #172019;   /* elevated card */
+  --s3:    #1D2920;   /* active / pill */
+  --s4:    #253228;   /* highest */
+
+  /* Borders */
+  --b1:    #1D2820;   /* subtle */
+  --b2:    #283629;   /* visible */
+
+  /* Green scale */
+  --g:     #3AB556;
+  --g-lt:  #4EC86C;
+  --g-dk:  #2C8C42;
+  --g-dkr: #1D5E2D;
+  --g-dim: rgba(58,181,86,.11);
+  --g-bdr: rgba(58,181,86,.22);
+  --g-glo: rgba(58,181,86,.18);
+
+  /* Accent tints */
+  --red:   #E05454; --red-d:  rgba(224,84,84,.12);
+  --yel:   #F0A832; --yel-d:  rgba(240,168,50,.12);
+  --blu:   #4A9EF5; --blu-d:  rgba(74,158,245,.12);
+  --pur:   #A970FF; --pur-d:  rgba(169,112,255,.12);
+
+  /* Text */
+  --t1:  #EBF2EC;
+  --t2:  #748076;
+  --t3:  #445046;
+}
+
+/* ─── Reset ──────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* ─── Page ───────────────────────────────────────── */
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  background: radial-gradient(ellipse 120% 80% at 50% 0%, #0D1A10 0%, #060908 60%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 52px 24px 48px;
+  gap: 36px;
+}
+
+/* ─── Header ─────────────────────────────────────── */
+.hdr { text-align:center; }
+.hdr-eye  { font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--g); margin-bottom:10px; }
+.hdr-ttl  { font-size:34px; font-weight:800; color:var(--t1); letter-spacing:-.03em; margin-bottom:8px; }
+.hdr-sub  { font-size:15px; color:var(--t2); font-weight:400; }
+
+/* ─── Screens row ────────────────────────────────── */
+.row { display:flex; gap:24px; justify-content:center; flex-wrap:wrap; align-items:flex-start; }
+.phone-wrap { display:flex; flex-direction:column; align-items:center; gap:14px; }
+.phone-tag { font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--t3); }
+
+/* ═══════════════════════════════════════════════════
+   iPHONE 17 PRO MAX MOCKUP FRAME
+═══════════════════════════════════════════════════ */
+.mockup {
+  position: relative;
+  width: 395px;
+  background: linear-gradient(160deg, #2C2C2C 0%, #181818 45%, #202020 100%);
+  border-radius: 54px;
+  padding: 13px 10px 9px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.08),
+    inset 0 0 0 1.5px rgba(255,255,255,.04),
+    inset 0 0 0 3px rgba(0,0,0,.95),
+    0 40px 80px rgba(0,0,0,.75),
+    0 80px 160px rgba(0,0,0,.4),
+    0 0 60px rgba(58,181,86,.04);
+}
+
+/* Action button — left side, top */
+.mockup::before {
+  content:'';
+  position:absolute;
+  left:-3.5px; top:106px;
+  width:3.5px; height:28px;
+  background:linear-gradient(to right, #0A0A0A, #242424);
+  border-radius:3px 0 0 3px;
+  box-shadow:
+    0 52px 0 3.5px #0A0A0A, 0 52px 0 3.5px #0A0A0A, /* vol up */
+    0 52px 0 3.5px #242424,
+    0 110px 0 3.5px #0A0A0A, /* vol down */
+    0 110px 0 3.5px #242424;
+}
+/* Power + Camera Control — right side */
+.mockup::after {
+  content:'';
+  position:absolute;
+  right:-3.5px; top:152px;
+  width:3.5px; height:72px;
+  background:linear-gradient(to left, #0A0A0A, #242424);
+  border-radius:0 3px 3px 0;
+  box-shadow: 0 200px 0 3.5px #0A0A0A, 0 200px 0 3.5px #242424; /* cam ctrl */
+}
+
+/* ─── iPhone screen ──────────────────────────────── */
+.iscreen {
+  width:100%;
+  height:812px;
+  background:var(--s0);
+  border-radius:44px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);
+}
+
+/* ─── Status bar ─────────────────────────────────── */
+.sb {
+  padding:13px 24px 10px;
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+  position:relative;
+  z-index:10;
+}
+.sb-time { flex:1; font-size:15px; font-weight:600; color:var(--t1); }
+.sb-icons { flex:1; display:flex; align-items:center; justify-content:flex-end; gap:5px; }
+
+/* ─── Dynamic Island ─────────────────────────────── */
+.di {
+  width:120px; height:34px;
+  background:#000;
+  border-radius:18px;
+  flex-shrink:0;
+  box-shadow:0 0 0 1px rgba(255,255,255,.04);
+}
+
+/* ─── Phone body ─────────────────────────────────── */
+.ibody {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* ─── Panels ─────────────────────────────────────── */
+.panel {
+  display:none;
+  flex-direction:column;
+  flex:1;
+  overflow:hidden;
+}
+.panel.active { display:flex; }
+
+/* ─── Scroll area ────────────────────────────────── */
+.scr {
+  flex:1;
+  overflow-y:auto;
+  padding:20px 18px 8px;
+  scrollbar-width:none;
+}
+.scr::-webkit-scrollbar { display:none; }
+
+/* ─── Bottom nav ─────────────────────────────────── */
+.bnav {
+  padding:10px 4px 26px;
+  display:flex;
+  justify-content:space-around;
+  background:rgba(10,13,10,.96);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border-top:1px solid var(--b1);
+  box-shadow:0 -1px 0 rgba(255,255,255,.025), 0 -6px 20px rgba(0,0,0,.35);
+  flex-shrink:0;
+}
+.ni {
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:7px 12px; border-radius:12px; cursor:pointer;
+  transition: opacity .15s;
+}
+.ni:active { opacity:.7; }
+.ni svg { width:22px; height:22px; stroke:var(--t3); fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+.ni span { font-size:10px; font-weight:600; color:var(--t3); }
+.ni.on svg  { stroke:var(--g); }
+.ni.on span { color:var(--g); }
+
+/* ─── Typography ─────────────────────────────────── */
+.pg-title { font-size:25px; font-weight:800; color:var(--t1); letter-spacing:-.02em; }
+.pg-sub   { font-size:13px; color:var(--t2); margin-top:2px; font-weight:400; }
+.sec-ttl  { font-size:15px; font-weight:700; color:var(--t1); }
+.sec-lnk  { font-size:12px; font-weight:600; color:var(--g); }
+.sec-hd   { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.sec-lbl  { font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--t3); margin-bottom:7px; padding-left:2px; }
+
+/* ─── Cards (base) ───────────────────────────────── */
+.card {
+  background:var(--s1);
+  border:1px solid var(--b1);
+  border-radius:20px;
+  box-shadow:0 2px 12px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.3);
+}
+
+/* ─── Avatar ─────────────────────────────────────── */
+.av44 {
+  width:44px; height:44px; border-radius:50%;
+  background:linear-gradient(135deg, var(--g-lt), var(--g-dk));
+  display:flex; align-items:center; justify-content:center;
+  font-size:15px; font-weight:700; color:#091208;
+  box-shadow:0 2px 8px rgba(58,181,86,.3);
+}
+
+/* ─── Transaction items ──────────────────────────── */
+.tx-list { display:flex; flex-direction:column; gap:3px; margin-bottom:22px; }
+.tx {
+  display:flex; align-items:center; gap:12px;
+  padding:13px 14px;
+  background:var(--s1);
+  border-radius:16px;
+  border:1px solid var(--b1);
+  box-shadow:0 1px 6px rgba(0,0,0,.35);
+  overflow:hidden;
+  position:relative;
+}
+.tx::before {
+  content:'';
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:3px;
+}
+.tx.dr::before { background:var(--b2); }
+.tx.cr::before { background:var(--g-dk); }
+.tx-ico { width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:19px; flex-shrink:0; }
+.tx-inf { flex:1; }
+.tx-nm  { font-size:13.5px; font-weight:600; color:var(--t1); margin-bottom:2px; }
+.tx-dt  { font-size:11.5px; color:var(--t2); }
+.tx-amt { font-size:14.5px; font-weight:700; }
+.tx-amt.dr { color:var(--t1); }
+.tx-amt.cr { color:var(--g); }
+
+/* ─── Settings group ─────────────────────────────── */
+.sg { background:var(--s1); border:1px solid var(--b1); border-radius:18px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.4); }
+.sr { display:flex; align-items:center; gap:13px; padding:14px 15px; border-bottom:1px solid var(--b1); }
+.sr:last-child { border-bottom:none; }
+.sr-ico { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.sr-ico svg { width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.sr-txt { flex:1; }
+.sr-ttl { font-size:13.5px; font-weight:600; color:var(--t1); }
+.sr-dsc { font-size:11px; color:var(--t2); margin-top:1px; }
+.sr-arr svg { width:14px; height:14px; stroke:var(--t3); fill:none; stroke-width:2; stroke-linecap:round; }
+
+/* Toggle */
+.tog { width:40px; height:24px; border-radius:12px; position:relative; flex-shrink:0; }
+.tog.on  { background:linear-gradient(135deg, var(--g-lt), var(--g)); box-shadow:0 2px 6px rgba(58,181,86,.35); }
+.tog.off { background:var(--s3); }
+.tog-k { width:18px; height:18px; border-radius:50%; background:#fff; position:absolute; top:3px; box-shadow:0 1px 4px rgba(0,0,0,.3); }
+.tog.on  .tog-k { left:19px; }
+.tog.off .tog-k { left:3px; }
+
+/* ═══════════════════════════════════════════════════
+   HOME SCREEN
+═══════════════════════════════════════════════════ */
+/* Balance card */
+.bal {
+  background:linear-gradient(148deg, #43C660 0%, #33A84E 55%, #268F3F 100%);
+  border-radius:24px;
+  padding:22px 20px 20px;
+  margin-bottom:20px;
+  position:relative; overflow:hidden;
+  box-shadow:
+    0 8px 32px rgba(20,80,30,.5),
+    0 2px 8px rgba(0,0,0,.3),
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -1px 0 rgba(0,0,0,.1);
+}
+.bal::before {
+  content:'';
+  position:absolute;
+  width:200px; height:200px; border-radius:50%;
+  background:rgba(255,255,255,.07);
+  top:-70px; right:-60px;
+}
+.bal::after {
+  content:'';
+  position:absolute;
+  width:140px; height:140px; border-radius:50%;
+  background:rgba(0,0,0,.06);
+  bottom:-60px; right:20px;
+}
+.bal-lbl { font-size:11px; font-weight:700; color:rgba(255,255,255,.55); letter-spacing:.1em; text-transform:uppercase; margin-bottom:5px; }
+.bal-amt { font-size:46px; font-weight:800; color:#fff; line-height:1; margin-bottom:18px; position:relative; z-index:1; letter-spacing:-.04em; text-shadow:0 2px 8px rgba(0,0,0,.15); }
+.bal-amt sub { font-size:26px; font-weight:700; vertical-align:baseline; }
+.bal-row { display:flex; gap:0; position:relative; z-index:1; }
+.bal-sep { width:1px; background:rgba(255,255,255,.2); align-self:stretch; margin:0 18px; }
+.bal-s .lbl { font-size:10.5px; color:rgba(255,255,255,.5); font-weight:500; margin-bottom:2px; }
+.bal-s .val { font-size:13.5px; font-weight:700; color:rgba(255,255,255,.92); }
+
+/* Quick actions */
+.qa-g { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:24px; }
+.qa { display:flex; flex-direction:column; align-items:center; gap:7px; }
+.qa-ico {
+  width:54px; height:54px; border-radius:17px;
+  background:linear-gradient(145deg, var(--s2), var(--s1));
+  border:1px solid var(--b2);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 10px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.qa-ico svg { width:22px; height:22px; stroke:var(--g); fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+.qa-lbl { font-size:11px; font-weight:600; color:var(--t2); }
+
+/* Insight banner */
+/* ── Insight carousel ── */
+.ins-track {
+  display:flex; gap:10px;
+  overflow-x:auto; scroll-snap-type:x mandatory;
+  margin-bottom:22px; padding:4px 0 10px;
+  scrollbar-width:none; cursor:grab;
+  user-select:none; -webkit-user-select:none;
+}
+.ins-track::-webkit-scrollbar { display:none; }
+.ins-track.dragging { cursor:grabbing; }
+.ins {
+  width:88%; flex-shrink:0; scroll-snap-align:start;
+  background:linear-gradient(145deg,
+    rgba(255,255,255,.055) 0%,
+    rgba(255,255,255,.025) 100%);
+  backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:20px;
+  padding:16px 16px 16px 15px;
+  display:flex; gap:13px; align-items:flex-start;
+  box-shadow:
+    0 0 0 1px rgba(58,181,86,.09),
+    0 4px 24px rgba(0,0,0,.5),
+    0 0 28px rgba(58,181,86,.10),
+    inset 0 1px 0 rgba(255,255,255,.07);
+}
+.ins-ico {
+  width:40px; height:40px; border-radius:12px; flex-shrink:0;
+  background:linear-gradient(145deg,rgba(58,181,86,.18),rgba(58,181,86,.08));
+  border:1px solid rgba(58,181,86,.22);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 8px rgba(58,181,86,.12);
+}
+.ins-ico svg { width:20px; height:20px; }
+.ins-ttl { font-size:13px; font-weight:700; color:var(--t1); margin-bottom:4px; letter-spacing:-.01em; }
+.ins-dsc { font-size:11.5px; color:var(--t2); line-height:1.55; }
+
+/* ═══════════════════════════════════════════════════
+   BANK SCREEN — CARD DECK
+═══════════════════════════════════════════════════ */
+
+/* Deck container */
+.deck-wrap {
+  position:relative; height:212px; margin-bottom:16px;
+}
+
+/* Base card — absolutely stacked */
+.dc {
+  position:absolute; width:100%; height:212px;
+  border-radius:22px; overflow:hidden;
+  box-shadow:0 8px 28px rgba(0,0,0,.65), 0 2px 6px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .42s cubic-bezier(.4,0,.2,1), opacity .38s ease;
+  will-change:transform,opacity;
+}
+/* Deck position states */
+.dc-active  { transform:translateX(0) translateY(0)   scale(1);    opacity:1;   z-index:3; }
+.dc-p1      { transform:translateX(0) translateY(10px) scale(.965); opacity:.72; z-index:2; pointer-events:none; }
+.dc-p2      { transform:translateX(0) translateY(20px) scale(.93);  opacity:0;   z-index:1; pointer-events:none; }
+/* Exit/enter — slide out and come in from correct side */
+.dc-exit-l  { transform:translateX(-112%) scale(.9); opacity:0; z-index:5; pointer-events:none; }
+.dc-exit-r  { transform:translateX( 112%) scale(.9); opacity:0; z-index:5; pointer-events:none; }
+.dc-enter-l { transform:translateX(-112%) scale(.9); opacity:0; z-index:4; pointer-events:none; }
+.dc-enter-r { transform:translateX( 112%) scale(.9); opacity:0; z-index:4; pointer-events:none; }
+
+/* Deck nav arrows — absolute on deck-wrap, glass style */
+.dk-arrow {
+  position:absolute; top:106px; transform:translateY(-50%); z-index:8;
+  width:32px; height:32px; border-radius:50%;
+  background:rgba(255,255,255,.11);
+  backdrop-filter:blur(16px) saturate(1.3);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.18);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  box-shadow:0 4px 18px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.07);
+  transition:opacity .25s, background .2s;
+}
+.dk-arrow:hover  { background:rgba(58,181,86,.2); border-color:rgba(58,181,86,.3); }
+.dk-arrow:active { background:rgba(58,181,86,.32); }
+.dk-arrow svg { width:13px; height:13px; stroke:rgba(235,242,236,.82); fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.dk-left  { left:13px; }
+.dk-right { right:13px; }
+
+/* Card variants */
+.dc.drk { background:linear-gradient(150deg,#3D3935,#2C2925); border:1px solid #4C4842; }
+.dc.nvy { background:linear-gradient(150deg,#28303E,#1A2030); border:1px solid #38404E; }
+
+/* ── Pattern: full-bleed X (card 1) ── */
+.xb { position:absolute; width:165%; height:98px; top:50%; left:-32%; z-index:1; }
+.xb.a { background:linear-gradient(90deg,#237535,#3AB556,#237535); transform:translateY(-50%) rotate(34deg);  opacity:.87; }
+.xb.b { background:linear-gradient(90deg,#237535,#3AB556,#237535); transform:translateY(-50%) rotate(-34deg); opacity:.87; }
+
+/* ── Pattern: diagonal pills (card 2) ── */
+.pb { position:absolute; border-radius:32px; z-index:1; }
+.pb.a { width:185px; height:58px; top:-15px; left:-35px; transform:rotate(-33deg); background:linear-gradient(135deg,#237535,#3AB556); opacity:.84; }
+.pb.b { width:205px; height:58px; top:74px;  left:28px;  transform:rotate(-33deg); background:linear-gradient(135deg,#2A8A42,#3AB556); opacity:.78; }
+.pb.c { width:180px; height:58px; top:160px; left:94px;  transform:rotate(-33deg); background:linear-gradient(135deg,#237535,#3AB556); opacity:.84; }
+
+/* ── Pattern: concentric rings (card 3) ── */
+.rg { position:absolute; border-radius:50%; border:22px solid; z-index:1; pointer-events:none; }
+.rg.a { width:270px; height:270px; top:-75px;  right:-55px; border-color:rgba(58,181,86,.28); }
+.rg.b { width:195px; height:195px; top: 80px;  left:-60px;  border-color:rgba(58,181,86,.18); }
+.rg.c { width:130px; height:130px; bottom:-30px; right: 42px; border-color:rgba(58,181,86,.22); }
+
+/* ── Card badge (glass, raised) ── */
+.dc-badge {
+  position:absolute; top:15px; left:15px; z-index:7;
+  font-size:9px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+  padding:4px 10px; border-radius:20px;
+  color:#EBF2EC;
+  background:rgba(255,255,255,.13);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 2px 10px rgba(0,0,0,.25), 0 1px 0 rgba(255,255,255,.1);
+}
+
+/* ── Card text — unified for all dark cards ── */
+.dc-logo {
+  position:absolute; top:14px; right:17px; z-index:3;
+  height:12px; width:auto; display:block;
+}
+/* Balance card logo */
+.bal-logo {
+  position:absolute; top:20px; right:20px; z-index:2;
+  height:14px; width:auto; display:block; opacity:.78;
+}
+/* Profile footer logo */
+.ver-logo {
+  height:14px; width:auto; display:block;
+  margin:0 auto 7px; opacity:.35;
+}
+.dc-chip {
+  position:absolute; right:17px; top:50%; transform:translateY(-50%); z-index:3;
+  width:42px; height:30px;
+  background:linear-gradient(135deg,#D4A843,#A87728);
+  border-radius:5px; box-shadow:0 1px 5px rgba(0,0,0,.45);
+}
+.dc-center {
+  position:absolute; left:19px; top:50%; transform:translateY(-12px); z-index:3;
+}
+.dc-masked { font-size:12px; letter-spacing:.12em; margin-bottom:3px; color:rgba(255,255,255,.36); }
+.dc-last4  { font-size:27px; font-weight:800; letter-spacing:.02em; line-height:1; color:rgba(255,255,255,.95); text-shadow:0 1px 4px rgba(0,0,0,.3); }
+.dc-foot {
+  position:absolute; bottom:17px; left:19px; right:17px; z-index:3;
+  display:flex; justify-content:space-between; align-items:flex-end;
+}
+.dc-lbl  { font-size:8.5px; text-transform:uppercase; letter-spacing:.07em; margin-bottom:2px; color:rgba(255,255,255,.36); }
+.dc-val  { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:rgba(255,255,255,.88); }
+.dc-elbl { font-size:8.5px; text-transform:uppercase; letter-spacing:.07em; margin-bottom:1px; margin-top:5px; color:rgba(255,255,255,.36); }
+.dc-exp  { font-size:12px; font-weight:600; color:rgba(255,255,255,.88); }
+.dc-visa { font-size:22px; font-weight:800; font-style:italic; color:rgba(255,255,255,.78); }
+
+/* Card counter — compact text row */
+.c-counter {
+  text-align:center; margin-bottom:18px;
+  font-size:11px; font-weight:600; color:var(--t3); letter-spacing:.05em;
+}
+.c-counter span { color:var(--g); }
+
+/* Account tiles */
+.acc-g { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px; }
+.acc-tile {
+  background:linear-gradient(145deg, var(--s2), var(--s1));
+  border:1px solid var(--b2);
+  border-radius:18px; padding:15px;
+  box-shadow:0 2px 10px rgba(0,0,0,.45);
+}
+.at-lbl { font-size:10.5px; font-weight:600; color:var(--t2); text-transform:uppercase; letter-spacing:.07em; margin-bottom:8px; }
+.at-amt { font-size:20px; font-weight:800; color:var(--t1); }
+.at-amt sub { font-size:13px; font-weight:600; color:var(--t2); }
+.at-chg { font-size:11px; font-weight:600; margin-top:4px; }
+.at-chg.up   { color:var(--g); }
+.at-chg.dn   { color:var(--red); }
+
+/* Bank quick actions */
+.bqa-g { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:24px; }
+.bqa {
+  background:linear-gradient(145deg, var(--s2), var(--s1));
+  border:1px solid var(--b2);
+  border-radius:16px; padding:14px 8px;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  box-shadow:0 2px 8px rgba(0,0,0,.4);
+}
+.bqa-ico { width:40px; height:40px; border-radius:12px; background:var(--g-dim); border:1px solid var(--g-bdr); display:flex; align-items:center; justify-content:center; }
+.bqa-ico svg { width:20px; height:20px; stroke:var(--g); fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+.bqa-lbl { font-size:11px; font-weight:600; color:var(--t2); text-align:center; }
+
+/* ═══════════════════════════════════════════════════
+   ANALYTICS SCREEN
+═══════════════════════════════════════════════════ */
+.tabs { display:flex; background:var(--s1); border:1px solid var(--b1); border-radius:12px; padding:4px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,.35); }
+.tab { flex:1; text-align:center; padding:8px 4px; border-radius:9px; font-size:12px; font-weight:600; color:var(--t3); }
+.tab.on { background:linear-gradient(135deg, var(--g-lt), var(--g)); color:#091208; box-shadow:0 2px 6px rgba(58,181,86,.3); }
+
+.sum-g { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px; }
+.sum-tile {
+  background:linear-gradient(145deg, var(--s2), var(--s1));
+  border:1px solid var(--b2);
+  border-radius:18px; padding:15px 14px;
+  box-shadow:0 2px 10px rgba(0,0,0,.45);
+}
+.st-lbl { font-size:10.5px; font-weight:600; color:var(--t2); text-transform:uppercase; letter-spacing:.07em; margin-bottom:6px; }
+.st-val { font-size:26px; font-weight:800; color:var(--t1); letter-spacing:-.03em; margin-bottom:4px; }
+.st-chg { font-size:12px; font-weight:600; }
+.st-chg.pos { color:var(--g); }
+.st-chg.neg { color:var(--red); }
+
+.ch-card { background:linear-gradient(145deg, var(--s2), var(--s1)); border:1px solid var(--b2); border-radius:20px; padding:17px; margin-bottom:16px; box-shadow:0 2px 12px rgba(0,0,0,.45); }
+.ch-ttl { font-size:14px; font-weight:700; color:var(--t1); margin-bottom:2px; }
+.ch-sub { font-size:12px; color:var(--t2); margin-bottom:16px; }
+
+.bch { display:flex; align-items:flex-end; gap:5px; height:96px; margin-bottom:14px; }
+.bg  { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.bg-bars { display:flex; gap:3px; align-items:flex-end; }
+.bar { border-radius:5px 5px 0 0; }
+.bar.sp  { background:linear-gradient(to top, var(--s4), var(--s3)); }
+.bar.sv  { background:linear-gradient(to top, var(--g-dk), var(--g)); box-shadow:0 0 4px rgba(58,181,86,.2); }
+.bar.sp.cur { background:linear-gradient(to top, var(--t3), var(--t2)); }
+.bg-lbl { font-size:10px; color:var(--t3); font-weight:500; }
+.bg-lbl.cur { color:var(--g); font-weight:700; }
+
+.leg { display:flex; gap:14px; }
+.lg { display:flex; align-items:center; gap:5px; }
+.lg-dot { width:8px; height:8px; border-radius:2px; }
+.lg-lbl { font-size:11px; font-weight:500; color:var(--t2); }
+
+.cat-item { display:flex; align-items:center; gap:11px; margin-bottom:13px; }
+.cat-item:last-child { margin-bottom:0; }
+.cat-ico { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+.cat-det { flex:1; }
+.cat-row { display:flex; justify-content:space-between; margin-bottom:5px; }
+.cat-nm  { font-size:13px; font-weight:600; color:var(--t1); }
+.cat-am  { font-size:12px; font-weight:700; color:var(--t2); }
+.cat-bar { height:5px; border-radius:3px; background:var(--s4); overflow:hidden; }
+.cat-fill { height:100%; border-radius:3px; }
+
+/* ═══════════════════════════════════════════════════
+   PROFILE SCREEN
+═══════════════════════════════════════════════════ */
+.prof-hd { text-align:center; padding:8px 0 24px; }
+.prof-av {
+  width:80px; height:80px; border-radius:50%;
+  background:linear-gradient(135deg, var(--g-lt), var(--g-dk));
+  display:flex; align-items:center; justify-content:center;
+  font-size:28px; font-weight:800; color:#091208;
+  margin:0 auto 14px;
+  box-shadow:0 0 0 4px rgba(58,181,86,.15), 0 0 0 8px rgba(58,181,86,.07), 0 4px 16px rgba(58,181,86,.25);
+}
+.prof-nm  { font-size:21px; font-weight:800; color:var(--t1); letter-spacing:-.02em; margin-bottom:4px; }
+.prof-em  { font-size:13px; color:var(--t2); margin-bottom:12px; }
+.badge {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:5px 11px; border-radius:20px;
+  background:var(--g-dim); border:1px solid var(--g-bdr);
+}
+.bdot { width:6px; height:6px; border-radius:50%; background:var(--g); box-shadow:0 0 4px var(--g-glo); }
+
+.p-stats {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  background:linear-gradient(145deg, var(--s2), var(--s1));
+  border:1px solid var(--b2); border-radius:18px; overflow:hidden;
+  margin-bottom:20px;
+  box-shadow:0 2px 10px rgba(0,0,0,.45);
+}
+.ps { padding:15px 10px; text-align:center; border-right:1px solid var(--b1); }
+.ps:last-child { border-right:none; }
+.ps-num  { font-size:18px; font-weight:800; color:var(--t1); margin-bottom:3px; }
+.ps-lbl  { font-size:10px; font-weight:600; color:var(--t3); text-transform:uppercase; letter-spacing:.06em; }
+
+.signout {
+  background:var(--red-d); border:1px solid rgba(224,84,84,.2);
+  border-radius:16px; padding:15px; text-align:center;
+  font-size:14px; font-weight:700; color:var(--red);
+  margin-bottom:16px;
+  box-shadow:0 2px 8px rgba(0,0,0,.3);
+}
+.ver { text-align:center; font-size:11px; color:var(--t3); margin-bottom:20px; }
+
+/* ─── Footer ──────────────────────────────────────── */
+.footer { font-size:10.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#1E2820; }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-eye" style="display:flex;align-items:center;justify-content:center;gap:10px">
+    <svg height="18" viewBox="0 0 373 85" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M46.88 82.98L52.46 56.51C52.75 55.35 52.94 54.1 52.94 53.53C52.94 50.74 50.63 49.1 46.68 49.1C40.81 49.1 37.82 51.51 36.67 57.19L32.35 77.49C31.67 80.69 28.84 82.98 25.56 82.98H0L11.46 28.88H35.56C39.21 28.88 41.94 32.24 41.18 35.81L40.92 37.06C47.75 30.03 54.49 27.53 66.33 27.53C79.52 27.53 85.97 32.44 85.97 42.35C85.97 44.66 85.68 46.97 85.2 49.38L79.31 77.18C78.59 80.56 75.61 82.98 72.16 82.98H46.88Z" fill="#FEFFFF"/><path d="M162.29 61.71C158.92 77.78 146.5 84.33 119.74 84.33C103.96 84.33 93.27 81.54 89.32 76.44C87.4 74.03 86.53 71.24 86.53 67.3C86.53 65.66 86.72 63.64 87.2 61.72L92.96 34.47C93.65 31.23 96.51 28.9 99.83 28.9H125.33L118.78 59.89C118.2 62.59 118.11 62.97 118.11 63.64C118.11 66.62 119.75 67.97 123.5 67.97C128.31 67.97 130.24 66.04 131.59 59.88L136.96 34.46C137.65 31.21 140.51 28.89 143.83 28.89H169.33L162.3 61.71H162.29Z" fill="#FEFFFF"/><path d="M253.46 82.98L259.04 56.99C259.43 55.16 259.62 53.62 259.62 53.04C259.62 50.35 257.79 49.09 254.04 49.09C248.36 49.09 246.05 51.11 244.7 57.37L240.49 77.35C239.8 80.63 236.91 82.97 233.56 82.97H208.12L213.42 58.14C213.71 56.89 213.8 55.54 213.8 54.1C213.8 50.73 212.36 49.67 207.83 49.67C202.54 49.67 200.32 51.6 199.17 57.27L194.88 77.37C194.18 80.64 191.3 82.97 187.96 82.97H162.5L173.96 28.88H196.19C199.81 28.88 202.5 32.22 201.74 35.75L201.29 37.83C208.51 30.13 214.86 27.53 226.41 27.53C234.5 27.53 239.79 28.97 242.77 32.15C244.41 33.88 245.18 35.61 245.75 39.37C251.91 30.8 259.03 27.53 271.45 27.53C285.7 27.53 292.63 32.44 292.63 42.54C292.63 44.18 292.34 46.78 291.86 48.99L285.83 77.36C285.14 80.63 282.25 82.97 278.9 82.97H253.45L253.46 82.98Z" fill="#FEFFFF"/><path d="M362.53 30.52C369.56 34.08 372.83 39.57 372.83 47.46C372.83 56.7 368.88 67 362.92 73.45C355.6 81.25 344.44 84.81 327.11 84.81C304.39 84.81 294.1 78.27 294.1 63.83C294.1 53.72 297.95 43.42 303.92 37.55C308.06 33.41 314.41 30.14 321.15 28.7C325.39 27.74 333.76 27.06 340.78 27.06C351.46 27.06 357.72 28.02 362.53 30.53V30.52ZM325.57 50.64C324.22 52.76 323.26 56.99 323.26 60.17C323.26 65.17 325.86 67.58 331.35 67.58C336.07 67.58 339.34 65.66 341.65 61.52C343.09 58.83 344.15 54.78 344.15 51.89C344.15 47.65 341.36 45.44 335.97 45.44C330.96 45.44 327.79 47.08 325.57 50.64Z" fill="#FEFFFF"/><path d="M164.98 15.45H96.22L97.64 6.32C98.21 2.68 101.34 0 105.02 0H173.78L172.36 9.13C171.79 12.77 168.66 15.45 164.98 15.45Z" fill="#3AB556"/></svg>
+    <span>· Spend Smarter.</span>
+  </div>
+  <div class="hdr-ttl">Mobile UI Screens</div>
+  <div class="hdr-sub">iPhone 17 Pro Max · Tap the nav bar to switch screens</div>
+</div>
+
+<div class="row">
+  <div class="phone-wrap">
+    <div class="mockup" data-start="home"><div class="iscreen"></div></div>
+    <div class="phone-tag">01 — Home</div>
+  </div>
+  <div class="phone-wrap">
+    <div class="mockup" data-start="bank"><div class="iscreen"></div></div>
+    <div class="phone-tag">02 — Bank</div>
+  </div>
+  <div class="phone-wrap">
+    <div class="mockup" data-start="analytics"><div class="iscreen"></div></div>
+    <div class="phone-tag">03 — Analytics</div>
+  </div>
+  <div class="phone-wrap">
+    <div class="mockup" data-start="profile"><div class="iscreen"></div></div>
+    <div class="phone-tag">04 — Profile</div>
+  </div>
+</div>
+
+<div class="footer">Numo · ARTG 655 Immersive Branding · Spring 2026 · Yash Shetty</div>
+
+<script>
+/* ─── Brand logo ─────────────────────────────────── */
+const _NP='M46.88 82.98L52.46 56.51C52.75 55.35 52.94 54.1 52.94 53.53C52.94 50.74 50.63 49.1 46.68 49.1C40.81 49.1 37.82 51.51 36.67 57.19L32.35 77.49C31.67 80.69 28.84 82.98 25.56 82.98H0L11.46 28.88H35.56C39.21 28.88 41.94 32.24 41.18 35.81L40.92 37.06C47.75 30.03 54.49 27.53 66.33 27.53C79.52 27.53 85.97 32.44 85.97 42.35C85.97 44.66 85.68 46.97 85.2 49.38L79.31 77.18C78.59 80.56 75.61 82.98 72.16 82.98H46.88Z';
+const _UP='M162.29 61.71C158.92 77.78 146.5 84.33 119.74 84.33C103.96 84.33 93.27 81.54 89.32 76.44C87.4 74.03 86.53 71.24 86.53 67.3C86.53 65.66 86.72 63.64 87.2 61.72L92.96 34.47C93.65 31.23 96.51 28.9 99.83 28.9H125.33L118.78 59.89C118.2 62.59 118.11 62.97 118.11 63.64C118.11 66.62 119.75 67.97 123.5 67.97C128.31 67.97 130.24 66.04 131.59 59.88L136.96 34.46C137.65 31.21 140.51 28.89 143.83 28.89H169.33L162.3 61.71H162.29Z';
+const _MP='M253.46 82.98L259.04 56.99C259.43 55.16 259.62 53.62 259.62 53.04C259.62 50.35 257.79 49.09 254.04 49.09C248.36 49.09 246.05 51.11 244.7 57.37L240.49 77.35C239.8 80.63 236.91 82.97 233.56 82.97H208.12L213.42 58.14C213.71 56.89 213.8 55.54 213.8 54.1C213.8 50.73 212.36 49.67 207.83 49.67C202.54 49.67 200.32 51.6 199.17 57.27L194.88 77.37C194.18 80.64 191.3 82.97 187.96 82.97H162.5L173.96 28.88H196.19C199.81 28.88 202.5 32.22 201.74 35.75L201.29 37.83C208.51 30.13 214.86 27.53 226.41 27.53C234.5 27.53 239.79 28.97 242.77 32.15C244.41 33.88 245.18 35.61 245.75 39.37C251.91 30.8 259.03 27.53 271.45 27.53C285.7 27.53 292.63 32.44 292.63 42.54C292.63 44.18 292.34 46.78 291.86 48.99L285.83 77.36C285.14 80.63 282.25 82.97 278.9 82.97H253.45L253.46 82.98Z';
+const _OP='M362.53 30.52C369.56 34.08 372.83 39.57 372.83 47.46C372.83 56.7 368.88 67 362.92 73.45C355.6 81.25 344.44 84.81 327.11 84.81C304.39 84.81 294.1 78.27 294.1 63.83C294.1 53.72 297.95 43.42 303.92 37.55C308.06 33.41 314.41 30.14 321.15 28.7C325.39 27.74 333.76 27.06 340.78 27.06C351.46 27.06 357.72 28.02 362.53 30.53V30.52ZM325.57 50.64C324.22 52.76 323.26 56.99 323.26 60.17C323.26 65.17 325.86 67.58 331.35 67.58C336.07 67.58 339.34 65.66 341.65 61.52C343.09 58.83 344.15 54.78 344.15 51.89C344.15 47.65 341.36 45.44 335.97 45.44C330.96 45.44 327.79 47.08 325.57 50.64Z';
+const _BP='M164.98 15.45H96.22L97.64 6.32C98.21 2.68 101.34 0 105.02 0H173.78L172.36 9.13C171.79 12.77 168.66 15.45 164.98 15.45Z';
+function mkLogo(cls,fill,bar='#3AB556'){
+  return `<svg class="${cls}" viewBox="0 0 373 85" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="${_NP}" fill="${fill}"/><path d="${_UP}" fill="${fill}"/><path d="${_MP}" fill="${fill}"/><path d="${_OP}" fill="${fill}"/><path d="${_BP}" fill="${bar}"/></svg>`;
+}
+
+/* ─── SVG assets ──────────────────────────────────── */
+const SB = `
+<div class="sb">
+  <span class="sb-time">9:41</span>
+  <div class="di"></div>
+  <div class="sb-icons">
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="#EBF2EC"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="4.5" y="5.5" width="3" height="6.5" rx=".6"/><rect x="9" y="3" width="3" height="9" rx=".6"/><rect x="13.5" y="0" width="3" height="12" rx=".6"/></svg>
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="#EBF2EC" stroke-width="1.5" stroke-linecap="round"><path d="M8.5 10.5h.01M5.5 8A4.3 4.3 0 0 1 11.5 8M2.5 5.2A7.8 7.8 0 0 1 14.5 5.2M0 2.5A11 11 0 0 1 17 2.5"/></svg>
+    <svg width="26" height="13" viewBox="0 0 26 13"><rect x=".75" y=".75" width="22" height="11.5" rx="2.5" stroke="#EBF2EC" stroke-width="1.2" fill="none"/><path d="M23.5 4.5h1a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1h-1" fill="#EBF2EC"/><rect x="2.5" y="2.5" width="17" height="8" rx="1.5" fill="#EBF2EC"/></svg>
+  </div>
+</div>`;
+
+const NAV = `
+<div class="bnav">
+  <div class="ni" data-s="home"    onclick="nav(this,'home')">   <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div>
+  <div class="ni" data-s="bank"    onclick="nav(this,'bank')">   <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Bank</span></div>
+  <div class="ni" data-s="analytics" onclick="nav(this,'analytics')"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Analytics</span></div>
+  <div class="ni" data-s="profile" onclick="nav(this,'profile')"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+</div>`;
+
+/* ─── Screen content templates ────────────────────── */
+const HOME = `
+<div class="scr">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+    <div>
+      <div style="font-size:13px;color:var(--t2);font-weight:400;margin-bottom:2px">Good morning,</div>
+      <div style="font-size:22px;font-weight:800;color:var(--t1);letter-spacing:-.02em">Yash Shetty 👋</div>
+    </div>
+    <div class="av44">YS</div>
+  </div>
+
+  <div class="bal">
+    <div class="bal-lbl">Total Balance</div>
+    <div class="bal-amt"><sub>$</sub>12,480<sub style="font-size:26px">.50</sub></div>
+    <div class="bal-row">
+      <div class="bal-s"><div class="lbl">↓ Income</div><div class="val">$4,200.00</div></div>
+      <div class="bal-sep"></div>
+      <div class="bal-s"><div class="lbl">↑ Spent</div><div class="val">$1,840.20</div></div>
+    </div>
+  </div>
+
+  <div class="qa-g">
+    <div class="qa"><div class="qa-ico"><svg viewBox="0 0 24 24" stroke="var(--g)" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><span class="qa-lbl">Send</span></div>
+    <div class="qa"><div class="qa-ico"><svg viewBox="0 0 24 24" stroke="var(--g)" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></div><span class="qa-lbl">Request</span></div>
+    <div class="qa"><div class="qa-ico"><svg viewBox="0 0 24 24" stroke="var(--g)" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><span class="qa-lbl">Pay</span></div>
+    <div class="qa"><div class="qa-ico"><svg viewBox="0 0 24 24" stroke="var(--g)" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg></div><span class="qa-lbl">Add</span></div>
+  </div>
+
+  <div class="ins-track">
+    <div class="ins">
+      <div class="ins-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+          <line x1="12" y1="2" x2="12" y2="5"/><line x1="20" y1="12" x2="22" y2="12"/>
+        </svg>
+      </div>
+      <div>
+        <div class="ins-ttl">You're on track this month</div>
+        <div class="ins-dsc">Spending is 12% lower than last April. $240 away from your savings goal.</div>
+      </div>
+    </div>
+    <div class="ins">
+      <div class="ins-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+        </svg>
+      </div>
+      <div>
+        <div class="ins-ttl">Savings up 18% this quarter</div>
+        <div class="ins-dsc">You saved $960 in April — your best month yet. Keep it up to hit your $5k goal by July.</div>
+      </div>
+    </div>
+    <div class="ins">
+      <div class="ins-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          <polyline points="7 8 10 11 13 9 17 13"/>
+        </svg>
+      </div>
+      <div>
+        <div class="ins-ttl">Subscriptions costing $47/mo</div>
+        <div class="ins-dsc">You have 6 active subscriptions. Spotify, iCloud &amp; Netflix make up 80% of that spend.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-hd"><span class="sec-ttl">Recent Activity</span><span class="sec-lnk">See all</span></div>
+  <div class="tx-list">
+    <div class="tx dr"><div class="tx-ico" style="background:var(--blu-d)">🎵</div><div class="tx-inf"><div class="tx-nm">Spotify Premium</div><div class="tx-dt">Today · 11:20 AM</div></div><div class="tx-amt dr">−$9.99</div></div>
+    <div class="tx dr"><div class="tx-ico" style="background:var(--yel-d)">🍔</div><div class="tx-inf"><div class="tx-nm">Shake Shack</div><div class="tx-dt">Yesterday · 1:35 PM</div></div><div class="tx-amt dr">−$18.40</div></div>
+    <div class="tx cr"><div class="tx-ico" style="background:var(--g-dim)">💸</div><div class="tx-inf"><div class="tx-nm">Payroll Deposit</div><div class="tx-dt">Apr 25 · 9:00 AM</div></div><div class="tx-amt cr">+$2,800.00</div></div>
+    <div class="tx dr"><div class="tx-ico" style="background:var(--red-d)">🛒</div><div class="tx-inf"><div class="tx-nm">Whole Foods Market</div><div class="tx-dt">Apr 24 · 6:12 PM</div></div><div class="tx-amt dr">−$64.30</div></div>
+  </div>
+</div>`;
+
+const BANK = `
+<div class="scr">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+    <div><div class="pg-title">My Bank</div><div class="pg-sub">Manage cards &amp; accounts</div></div>
+    <div style="width:38px;height:38px;border-radius:11px;background:var(--s2);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.4)">
+      <svg width="18" height="18" viewBox="0 0 24 24" stroke="var(--t2)" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+    </div>
+  </div>
+
+  <div class="deck-wrap">
+    <div class="dc drk dc-active">
+      <div class="xb a"></div><div class="xb b"></div>
+      <div class="dc-badge">Debit</div>
+      ${mkLogo('dc-logo','#1C1916','#FAFAFD')}
+      <div class="dc-chip"></div>
+      <div class="dc-center">
+        <div class="dc-masked">**** &nbsp; **** &nbsp; ****</div>
+        <div class="dc-last4">2473</div>
+      </div>
+      <div class="dc-foot">
+        <div><div class="dc-lbl">Card Holder</div><div class="dc-val">Yash Shetty</div></div>
+        <div><div class="dc-elbl">Expires</div><div class="dc-exp">02/30</div></div>
+        <div class="dc-visa">VISA</div>
+      </div>
+    </div>
+    <div class="dc drk dc-p1">
+      <div class="pb a"></div><div class="pb b"></div><div class="pb c"></div>
+      <div class="dc-badge">Debit</div>
+      ${mkLogo('dc-logo','#FEFFFF')}
+      <div class="dc-chip"></div>
+      <div class="dc-center">
+        <div class="dc-masked">**** &nbsp; **** &nbsp; ****</div>
+        <div class="dc-last4">0558</div>
+      </div>
+      <div class="dc-foot">
+        <div><div class="dc-lbl">Card Holder</div><div class="dc-val">Yash Shetty</div></div>
+        <div><div class="dc-elbl">Expires</div><div class="dc-exp">08/28</div></div>
+        <div class="dc-visa">VISA</div>
+      </div>
+    </div>
+    <div class="dc nvy dc-p2">
+      <div class="rg a"></div><div class="rg b"></div><div class="rg c"></div>
+      <div class="dc-badge">Credit</div>
+      ${mkLogo('dc-logo','#FEFFFF')}
+      <div class="dc-chip"></div>
+      <div class="dc-center">
+        <div class="dc-masked">**** &nbsp; **** &nbsp; ****</div>
+        <div class="dc-last4">6980</div>
+      </div>
+      <div class="dc-foot">
+        <div><div class="dc-lbl">Card Holder</div><div class="dc-val">Yash Shetty</div></div>
+        <div><div class="dc-elbl">Expires</div><div class="dc-exp">11/29</div></div>
+        <div class="dc-visa">VISA</div>
+      </div>
+    </div>
+    <button class="dk-arrow dk-left"  onclick="deckNav(this,-1)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <button class="dk-arrow dk-right" onclick="deckNav(this, 1)"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+  </div>
+
+  <div class="c-counter"><span class="c-label"><span>1</span>&thinsp;/&thinsp;3</span></div>
+
+  <div class="acc-g">
+    <div class="acc-tile"><div class="at-lbl">Checking</div><div class="at-amt">$8,240<sub>.50</sub></div><div class="at-chg up">↑ +$2,800 this mo.</div></div>
+    <div class="acc-tile"><div class="at-lbl">Savings</div><div class="at-amt">$4,240<sub>.00</sub></div><div class="at-chg up">↑ +$400 this mo.</div></div>
+  </div>
+
+  <div class="sec-hd" style="margin-bottom:10px"><span class="sec-ttl">Quick Actions</span></div>
+  <div class="bqa-g">
+    <div class="bqa"><div class="bqa-ico"><svg viewBox="0 0 24 24"><path d="M7 16l-4-4 4-4M17 8l4 4-4 4M14 4l-4 16"/></svg></div><span class="bqa-lbl">Transfer</span></div>
+    <div class="bqa"><div class="bqa-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><span class="bqa-lbl">Pay Bills</span></div>
+    <div class="bqa"><div class="bqa-ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="12" cy="15" r="1" fill="var(--g)"/></svg></div><span class="bqa-lbl">Add Card</span></div>
+  </div>
+
+  <div class="sec-hd"><span class="sec-ttl">Recent Activity</span><span class="sec-lnk">View all</span></div>
+  <div class="tx-list">
+    <div class="tx dr"><div class="tx-ico" style="background:var(--g-dim)">🏦</div><div class="tx-inf"><div class="tx-nm">Transfer to Savings</div><div class="tx-dt">Today · 9:00 AM</div></div><div class="tx-amt dr">−$400.00</div></div>
+    <div class="tx dr"><div class="tx-ico" style="background:var(--blu-d)">💳</div><div class="tx-inf"><div class="tx-nm">Card Payment · Visa</div><div class="tx-dt">Apr 28 · 3:10 PM</div></div><div class="tx-amt dr">−$120.00</div></div>
+    <div class="tx cr"><div class="tx-ico" style="background:var(--g-dim)">💸</div><div class="tx-inf"><div class="tx-nm">Direct Deposit</div><div class="tx-dt">Apr 25 · 8:00 AM</div></div><div class="tx-amt cr">+$2,800.00</div></div>
+  </div>
+</div>`;
+
+const ANALYTICS = `
+<div class="scr">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+    <div class="pg-title">Analytics</div>
+    <div style="font-size:13px;font-weight:600;color:var(--g)">Apr 2026</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab">Week</div><div class="tab on">Month</div><div class="tab">Quarter</div><div class="tab">Year</div>
+  </div>
+
+  <div class="sum-g">
+    <div class="sum-tile"><div class="st-lbl">Total Spent</div><div class="st-val">$1,840</div><div class="st-chg neg">↑ 8% vs Mar</div></div>
+    <div class="sum-tile"><div class="st-lbl">Total Saved</div><div class="st-val">$960</div><div class="st-chg pos">↑ 12% vs Mar</div></div>
+  </div>
+
+  <div class="ch-card">
+    <div class="ch-ttl">Spending vs. Savings</div>
+    <div class="ch-sub">Last 6 months overview</div>
+    <div class="bch">
+      <div class="bg"><div class="bg-bars"><div class="bar sp" style="width:14px;height:70px"></div><div class="bar sv" style="width:14px;height:36px"></div></div><span class="bg-lbl">Nov</span></div>
+      <div class="bg"><div class="bg-bars"><div class="bar sp" style="width:14px;height:86px"></div><div class="bar sv" style="width:14px;height:24px"></div></div><span class="bg-lbl">Dec</span></div>
+      <div class="bg"><div class="bg-bars"><div class="bar sp" style="width:14px;height:62px"></div><div class="bar sv" style="width:14px;height:48px"></div></div><span class="bg-lbl">Jan</span></div>
+      <div class="bg"><div class="bg-bars"><div class="bar sp" style="width:14px;height:68px"></div><div class="bar sv" style="width:14px;height:50px"></div></div><span class="bg-lbl">Feb</span></div>
+      <div class="bg"><div class="bg-bars"><div class="bar sp" style="width:14px;height:64px"></div><div class="bar sv" style="width:14px;height:52px"></div></div><span class="bg-lbl">Mar</span></div>
+      <div class="bg"><div class="bg-bars"><div class="bar sp cur" style="width:14px;height:72px"></div><div class="bar sv" style="width:14px;height:58px"></div></div><span class="bg-lbl cur">Apr</span></div>
+    </div>
+    <div class="leg">
+      <div class="lg"><div class="lg-dot" style="background:var(--s4)"></div><span class="lg-lbl">Spending</span></div>
+      <div class="lg"><div class="lg-dot" style="background:var(--g)"></div><span class="lg-lbl">Savings</span></div>
+    </div>
+  </div>
+
+  <div class="ch-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <span class="ch-ttl">Spending by Category</span>
+      <span class="sec-lnk">Detail</span>
+    </div>
+    <div class="cat-item"><div class="cat-ico" style="background:var(--blu-d)">🏠</div><div class="cat-det"><div class="cat-row"><span class="cat-nm">Housing</span><span class="cat-am">$820</span></div><div class="cat-bar"><div class="cat-fill" style="width:72%;background:linear-gradient(to right,#2D7ACC,var(--blu))"></div></div></div></div>
+    <div class="cat-item"><div class="cat-ico" style="background:var(--yel-d)">🍔</div><div class="cat-det"><div class="cat-row"><span class="cat-nm">Food &amp; Dining</span><span class="cat-am">$380</span></div><div class="cat-bar"><div class="cat-fill" style="width:33%;background:linear-gradient(to right,#C07A10,var(--yel))"></div></div></div></div>
+    <div class="cat-item"><div class="cat-ico" style="background:var(--red-d)">🚗</div><div class="cat-det"><div class="cat-row"><span class="cat-nm">Transport</span><span class="cat-am">$240</span></div><div class="cat-bar"><div class="cat-fill" style="width:21%;background:linear-gradient(to right,#B03030,var(--red))"></div></div></div></div>
+    <div class="cat-item"><div class="cat-ico" style="background:var(--pur-d)">🛍️</div><div class="cat-det"><div class="cat-row"><span class="cat-nm">Shopping</span><span class="cat-am">$220</span></div><div class="cat-bar"><div class="cat-fill" style="width:19%;background:linear-gradient(to right,#7A40CC,var(--pur))"></div></div></div></div>
+    <div class="cat-item"><div class="cat-ico" style="background:var(--g-dim)">🎬</div><div class="cat-det"><div class="cat-row"><span class="cat-nm">Entertainment</span><span class="cat-am">$180</span></div><div class="cat-bar"><div class="cat-fill" style="width:16%;background:linear-gradient(to right,var(--g-dk),var(--g))"></div></div></div></div>
+  </div>
+
+  <div class="ch-card" style="margin-bottom:22px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div><div class="ch-ttl">April Savings Goal</div><div class="ch-sub" style="margin-bottom:0">$960 of $1,200 target</div></div>
+      <div style="font-size:22px;font-weight:800;color:var(--g);letter-spacing:-.02em">80%</div>
+    </div>
+    <div style="height:8px;background:var(--s4);border-radius:4px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.4)">
+      <div style="height:100%;width:80%;background:linear-gradient(to right,var(--g-dk),var(--g));border-radius:4px;box-shadow:0 0 8px rgba(58,181,86,.3)"></div>
+    </div>
+    <div style="font-size:12px;color:var(--t2);margin-top:9px">$240 more to reach your goal this month.</div>
+  </div>
+</div>`;
+
+const PROFILE = `
+<div class="scr">
+  <div class="prof-hd">
+    <div class="prof-av">YS</div>
+    <div class="prof-nm">Yash Shetty</div>
+    <div class="prof-em">yash@numo.ai</div>
+    <div class="badge"><div class="bdot"></div><span style="font-size:12px;font-weight:600;color:var(--g)">Numo Pro — Active</span></div>
+  </div>
+
+  <div class="p-stats">
+    <div class="ps"><div class="ps-num">14</div><div class="ps-lbl">Months</div></div>
+    <div class="ps"><div class="ps-num">$6.2k</div><div class="ps-lbl">Saved</div></div>
+    <div class="ps"><div class="ps-num">312</div><div class="ps-lbl">Txns</div></div>
+  </div>
+
+  <div style="margin-bottom:18px">
+    <div class="sec-lbl">Account</div>
+    <div class="sg">
+      <div class="sr"><div class="sr-ico" style="background:var(--g-dim);color:var(--g)"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="sr-txt"><div class="sr-ttl">Personal Info</div><div class="sr-dsc">Name, email, phone</div></div><div class="sr-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+      <div class="sr"><div class="sr-ico" style="background:var(--blu-d);color:var(--blu)"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><div class="sr-txt"><div class="sr-ttl">Payment Methods</div><div class="sr-dsc">3 cards linked</div></div><div class="sr-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+      <div class="sr"><div class="sr-ico" style="background:var(--yel-d);color:var(--yel)"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="sr-txt"><div class="sr-ttl">Spending Limits</div><div class="sr-dsc">Set monthly budgets</div></div><div class="sr-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:18px">
+    <div class="sec-lbl">Security</div>
+    <div class="sg">
+      <div class="sr"><div class="sr-ico" style="background:var(--red-d);color:var(--red)"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="sr-txt"><div class="sr-ttl">Change Password</div></div><div class="sr-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+      <div class="sr"><div class="sr-ico" style="background:var(--pur-d);color:var(--pur)"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="sr-txt"><div class="sr-ttl">Two-Factor Auth</div><div class="sr-dsc">Enabled</div></div><div class="tog on"><div class="tog-k"></div></div></div>
+      <div class="sr"><div class="sr-ico" style="background:var(--g-dim);color:var(--g)"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><div class="sr-txt"><div class="sr-ttl">Face ID / Biometrics</div></div><div class="tog on"><div class="tog-k"></div></div></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:18px">
+    <div class="sec-lbl">Preferences</div>
+    <div class="sg">
+      <div class="sr"><div class="sr-ico" style="background:var(--g-dim);color:var(--g)"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><div class="sr-txt"><div class="sr-ttl">Notifications</div><div class="sr-dsc">Spending alerts, tips</div></div><div class="tog on"><div class="tog-k"></div></div></div>
+      <div class="sr"><div class="sr-ico" style="background:var(--s3);color:var(--t2)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="sr-txt"><div class="sr-ttl">Currency</div><div class="sr-dsc">USD — US Dollar</div></div><div class="sr-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+      <div class="sr"><div class="sr-ico" style="background:var(--blu-d);color:var(--blu)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div><div class="sr-txt"><div class="sr-ttl">Appearance</div><div class="sr-dsc">Dark mode</div></div><div class="sr-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+    </div>
+  </div>
+
+  <div class="signout">Sign Out</div>
+  ${mkLogo('ver-logo','#FEFFFF')}
+  <div class="ver">v2.4.1 · numo.ai</div>
+</div>`;
+
+/* ─── Build & inject phones ───────────────────────── */
+const PANELS = { home: HOME, bank: BANK, analytics: ANALYTICS, profile: PROFILE };
+
+document.querySelectorAll('.mockup').forEach(m => {
+  const start = m.dataset.start || 'home';
+  const screen = m.querySelector('.iscreen');
+
+  let html = SB + '<div class="ibody">';
+  for (const [key, content] of Object.entries(PANELS)) {
+    html += `<div class="panel" data-panel="${key}">${content}</div>`;
+  }
+  html += NAV + '</div>';
+  screen.innerHTML = html;
+
+  // Set initial active screen + nav state
+  screen.querySelector(`[data-panel="${start}"]`).classList.add('active');
+  screen.querySelectorAll(`[data-s="${start}"]`).forEach(n => n.classList.add('on'));
+
+  // Init each deck
+  screen.querySelectorAll('.deck-wrap').forEach(wrap => {
+    wrap.dataset.cur = '0';
+    refreshDeck(wrap);
+  });
+
+  // Drag-to-scroll for insight track
+  screen.querySelectorAll('.ins-track').forEach(track => {
+    let startX, scrollLeft, dragging = false;
+    track.addEventListener('mousedown', e => {
+      dragging = true;
+      startX = e.pageX - track.getBoundingClientRect().left;
+      scrollLeft = track.scrollLeft;
+      track.classList.add('dragging');
+    });
+    const stopDrag = () => { dragging = false; track.classList.remove('dragging'); };
+    track.addEventListener('mouseleave', stopDrag);
+    track.addEventListener('mouseup', stopDrag);
+    track.addEventListener('mousemove', e => {
+      if (!dragging) return;
+      e.preventDefault();
+      const x = e.pageX - track.getBoundingClientRect().left;
+      track.scrollLeft = scrollLeft - (x - startX);
+    });
+  });
+});
+
+/* ─── Card deck ───────────────────────────────────── */
+function refreshDeckUI(wrap) {
+  const n = wrap.querySelectorAll('.dc').length;
+  const cur = parseInt(wrap.dataset.cur || '0');
+  const la = wrap.querySelector('.dk-left');
+  const ra = wrap.querySelector('.dk-right');
+  if (la) { la.style.opacity = cur===0?'0.22':'1'; la.style.pointerEvents = cur===0?'none':'auto'; }
+  if (ra) { ra.style.opacity = cur===n-1?'0.22':'1'; ra.style.pointerEvents = cur===n-1?'none':'auto'; }
+  const lbl = wrap.nextElementSibling?.querySelector?.('.c-label');
+  if (lbl) lbl.innerHTML = `<span>${cur+1}</span>&thinsp;/&thinsp;${n}`;
+}
+
+function refreshDeck(wrap) {
+  const cards = [...wrap.querySelectorAll('.dc')];
+  const cur = parseInt(wrap.dataset.cur || '0');
+  cards.forEach((c, i) => {
+    c.classList.remove('dc-active','dc-p1','dc-p2','dc-exit-l','dc-exit-r','dc-enter-l','dc-enter-r');
+    const rel = i - cur;
+    if      (rel === 0) c.classList.add('dc-active');
+    else if (rel === 1) c.classList.add('dc-p1');
+    else                c.classList.add('dc-p2');
+  });
+  refreshDeckUI(wrap);
+}
+
+function deckNav(btn, dir) {
+  const wrap = btn.closest('.deck-wrap');
+  const cards = [...wrap.querySelectorAll('.dc')];
+  const n = cards.length;
+  const cur = parseInt(wrap.dataset.cur || '0');
+  const nxt = cur + dir;
+  if (nxt < 0 || nxt >= n) return;
+
+  // Incoming card: snap off-screen (no transition), then animate in
+  const enterCls = dir > 0 ? 'dc-enter-r' : 'dc-enter-l';
+  const exitCls  = dir > 0 ? 'dc-exit-l'  : 'dc-exit-r';
+  cards[nxt].style.transition = 'none';
+  cards[nxt].classList.remove('dc-active','dc-p1','dc-p2','dc-exit-l','dc-exit-r','dc-enter-l','dc-enter-r');
+  cards[nxt].classList.add(enterCls);
+  cards[nxt].offsetHeight; // reflow — locks the off-screen start position
+  cards[nxt].style.transition = '';
+
+  // Animate current out, incoming in
+  cards[cur].classList.remove('dc-active');
+  cards[cur].classList.add(exitCls);
+  cards[nxt].classList.remove(enterCls);
+  cards[nxt].classList.add('dc-active');
+
+  // Reposition remaining cards immediately
+  wrap.dataset.cur = String(nxt);
+  cards.forEach((c, i) => {
+    if (i === cur || i === nxt) return;
+    c.classList.remove('dc-active','dc-p1','dc-p2','dc-exit-l','dc-exit-r','dc-enter-l','dc-enter-r');
+    const rel = i - nxt;
+    if (rel === 1) c.classList.add('dc-p1');
+    else           c.classList.add('dc-p2');
+  });
+  refreshDeckUI(wrap);
+
+  // After transition: snap exited card to hidden, no visible jump
+  setTimeout(() => {
+    cards[cur].style.transition = 'none';
+    cards[cur].classList.remove(exitCls);
+    cards[cur].classList.add('dc-p2');
+    cards[cur].offsetHeight;
+    cards[cur].style.transition = '';
+  }, 460);
+}
+
+/* ─── Nav handler ─────────────────────────────────── */
+function nav(el, screen) {
+  const body = el.closest('.ibody');
+  body.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  body.querySelector(`[data-panel="${screen}"]`).classList.add('active');
+  body.querySelectorAll('.ni').forEach(n => n.classList.remove('on'));
+  body.querySelectorAll(`[data-s="${screen}"]`).forEach(n => n.classList.add('on'));
+}
+</script>
+</body>
+</html>
